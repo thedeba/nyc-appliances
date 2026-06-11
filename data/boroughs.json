@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "manhattan",
+    "name": "Manhattan",
+    "title": "Emergency Appliance Repair Manhattan | Same Day Service 24/7",
+    "description": "Looking for emergency appliance repair in Manhattan? We offer 24/7 same-day service throughout the borough. Call now!",
+    "tagline": "Fast, high-rise approved appliance repair specialists across Manhattan.",
+    "image": "/images/boroughs/manhattan.jpg",
+    "longDescription": "Manhattan living moves fast, and there's no time for a broken refrigerator or washer. Our local Manhattan technicians are fully licensed, insured, and certified to work in residential high-rises, co-ops, and brownstones. We understand building requirements, COIs (Certificate of Insurance) needs, and the importance of prompt service.",
+    "zipCodes": [
+      "10001", "10002", "10003", "10009", "10011", "10012", "10013", "10014", "10016", "10019", "10021", "10023", "10024", "10025", "10027", "10029", "10036", "10040"
+    ],
+    "localTechName": "David S. & Manhattan Team",
+    "landmarks": ["Central Park", "Empire State Building", "Times Square", "One World Trade Center"]
+  },
+  {
+    "slug": "brooklyn",
+    "name": "Brooklyn",
+    "title": "Same Day Appliance Repair Brooklyn | 24/7 Emergency Techs",
+    "description": "Fast emergency appliance repair in Brooklyn. Servicing all residential and commercial addresses. Licensed same-day repair.",
+    "tagline": "Brooklyn's most trusted local appliance technicians, available 24/7.",
+    "image": "/images/boroughs/brooklyn.jpg",
+    "longDescription": "From historic townhomes to modern apartments, our Brooklyn appliance repair team has served Kings County for over a decade. We offer immediate, same-day repairs on all major home appliances with a local technician stationed in your neighborhood for rapid dispatch.",
+    "zipCodes": [
+      "11201", "11203", "11205", "11206", "11209", "11211", "11215", "11217", "11218", "11221", "11222", "11225", "11226", "11230", "11235", "11238"
+    ],
+    "localTechName": "Marcus T. & Brooklyn Crew",
+    "landmarks": ["Brooklyn Bridge", "Prospect Park", "Barclays Center", "Coney Island Boardwalk"]
+  },
+  {
+    "slug": "queens",
+    "name": "Queens",
+    "title": "Emergency Appliance Repair Queens | Same Day Service",
+    "description": "Reliable same-day appliance repair in Queens, NY. 24/7 emergency repair.",
+    "tagline": "Reliable, affordable appliance services throughout Queens.",
+    "image": "/images/boroughs/queens.jpg",
+    "longDescription": "As the most diverse borough in New York City, Queens requires a flexible and wide-reaching appliance repair team. Our Queens technicians are located throughout the borough, ensuring we can bypass traffic and get to your home in record time. We service all brands, domestic and imported.",
+    "zipCodes": [
+      "11101", "11102", "11103", "11105", "11106", "11354", "11355", "11357", "11372", "11373", "11374", "11375", "11377", "11385", "11432", "11435"
+    ],
+    "localTechName": "Jose R. & Queens Experts",
+    "landmarks": ["Flushing Meadows-Corona Park", "Unisphere", "Citi Field", "Museum of the Moving Image"]
+  },
+  {
+    "slug": "bronx",
+    "name": "Bronx",
+    "title": "Bronx Appliance Repair Emergency | 24/7 Local Same Day Service",
+    "description": "Expert emergency appliance repair in the Bronx. We repair refrigerators, washers, dryers, and ovens. Same-day emergency service.",
+    "tagline": "Fast-response appliance diagnostics and repair across the Bronx.",
+    "image": "/images/boroughs/bronx.jpg",
+    "longDescription": "When an appliance breaks in the Bronx, you need a local company that responds fast. We provide immediate diagnostic visits and same-day repair solutions for families and landlords in the Bronx. Our team is fully certified and equipped to fix gas stoves, washers, and refrigeration units.",
+    "zipCodes": [
+      "10451", "10452", "10453", "10457", "10458", "10461", "10462", "10463", "10465", "10467", "10469", "10471", "10473"
+    ],
+    "localTechName": "Andre M. & Bronx Team",
+    "landmarks": ["Bronx Zoo", "Yankee Stadium", "New York Botanical Garden", "Wave Hill"]
+  },
+  {
+    "slug": "staten-island",
+    "name": "Staten Island",
+    "title": "Staten Island Appliance Repair | Emergency Same Day Repair",
+    "description": "Professional same-day appliance repair Staten Island. 24/7 service.",
+    "tagline": "Reliable, local repair technicians serving all of Richmond County.",
+    "image": "/images/boroughs/staten-island.jpg",
+    "longDescription": "Staten Island residents shouldn't have to wait for technicians traveling from other boroughs. Our team includes dedicated Staten Island-based technicians who live locally and can get to your home quickly. We provide transparent pricing, honest diagnostics, and permanent repairs.",
+    "zipCodes": [
+      "10301", "10302", "10303", "10304", "10305", "10306", "10308", "10309", "10310", "10312", "10314"
+    ],
+    "localTechName": "Robert K. & Staten Island Team",
+    "landmarks": ["Staten Island Ferry", "Snug Harbor Cultural Center", "Verrazzano-Narrows Bridge", "Historic Richmond Town"]
+  }
+]

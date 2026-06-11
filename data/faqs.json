@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Can you provide a Certificate of Insurance (COI) for my building?",
+    "answer": "Yes. Most high-rise apartments, co-ops, and commercial properties in Manhattan and Brooklyn require a Certificate of Insurance (COI) before a technician is allowed on-site. When scheduling your call, let our coordinator know your building's management requirements, and we will email the completed COI within 24 hours."
+  },
+  {
+    "question": "How much does the diagnostic service call cost?",
+    "answer": "We charge a standard $79 diagnostic fee to send a certified technician to your home, perform electrical and mechanical diagnostics, and locate the exact failure. If you decide to go ahead with the recommended repair, this diagnostic fee is waived entirely ($0 service call with repair)."
+  },
+  {
+    "question": "Can you give me an exact repair estimate over the phone?",
+    "answer": "We can provide ballpark price ranges based on the symptoms you describe, but we cannot give an exact quote without an in-person diagnostic check. Modern appliances contain electronic control boards, sensor arrays, and variable motors that must be tested with multimeters and diagnostic tools to isolate the broken part."
+  },
+  {
+    "question": "How fast can a technician arrive at my property?",
+    "answer": "Average dispatch response times range from 45 minutes to 2 hours. Because we station local technicians directly within the 5 NYC boroughs, we bypass standard city traffic and respond to emergency refrigeration or laundry issues quickly."
+  },
+  {
+    "question": "Do you carry spare parts in your service vehicles?",
+    "answer": "Yes. Our dispatch trucks are stocked with common high-failure parts like thermal fuses, start relays, heating elements, drain pumps, and door latches. If a specialty electronic board or luxury brand component is needed, we can source it from local NYC distributor warehouses within 24 to 48 hours."
+  },
+  {
+    "question": "What kind of warranty do you provide on your work?",
+    "answer": "We provide a 1-year warranty on all factory-certified OEM replacement parts installed by our technicians, and a 90-day warranty on our repair labor. If the exact same issue recurs within the warranty window, we will return and resolve it at zero additional cost to you."
+  },
+  {
+    "question": "What happens if my appliance is too old or not worth repairing?",
+    "answer": "Our technicians will always give you an honest assessment. If the repair cost exceeds 50% of the cost of a comparable new appliance, or if the unit is near the end of its typical lifespan (10–15 years), we will recommend replacement. In those cases, you only pay the diagnostic fee."
+  },
+  {
+    "question": "How should I prepare for the technician's arrival?",
+    "answer": "Please clear the area immediately surrounding the appliance. For washing machines or dishwashers, please empty any standing water or clothes if possible. If the appliance is located in a tight closet or behind panels, please clear any blockages so the technician has direct access to pull the unit out."
+  }
+]

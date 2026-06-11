@@ -1,0 +1,275 @@
+[
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "title": "Samsung Appliance Repair NYC | Same Day Emergency Service",
+    "description": "Looking for professional Samsung appliance repair in NYC? We specialize in Samsung refrigerators, washers, dryers, and ovens. Same-day emergency service.",
+    "tagline": "Specialized repairs for high-tech Samsung smart home appliances.",
+    "longDescription": "Samsung is a leader in appliance innovation, combining smart screens, Wi-Fi connectivity, and advanced cooling technologies. However, these complex electronic components require specialized expertise. Our NYC technicians are fully trained to diagnose and repair Samsung refrigerators, washers, dryers, and ovens, resolving both mechanical issues and electronic control board faults.",
+    "commonIssues": [
+      "Samsung refrigerator ice maker leaking or freezing over",
+      "Samsung dryer not heating due to a thermal fuse failure",
+      "Samsung washer showing \"5C\" or \"Sud\" drainage error codes",
+      "Samsung oven displaying touch-pad control panel errors"
+    ],
+    "repairsOffered": [
+      "Samsung Refrigerator Cooling & Defrost Repairs",
+      "Samsung Front-Load Washer Pump Replacements",
+      "Samsung Dryer Drum Belt & Roller Restoration",
+      "Samsung Oven Heating Element Swap"
+    ],
+    "localExpertName": "Alex K. (Samsung Specialist)"
+  },
+  {
+    "slug": "lg",
+    "name": "LG",
+    "title": "LG Appliance Repair NYC | 24/7 Same Day Emergency Repair",
+    "description": "Expert LG appliance repair NYC. We diagnose and repair LG linear compressor refrigerators, washers, dryers, and dishwashers. Call for same-day service!",
+    "tagline": "Expert diagnostics and repairs for your advanced LG appliances.",
+    "longDescription": "LG appliances, particularly those featuring Linear Compressors and Direct Drive motors, are designed for extreme efficiency. When these advanced parts experience wear, you need technicians who understand LG's proprietary designs. We carry authentic LG replacement parts to guarantee long-lasting repairs.",
+    "commonIssues": [
+      "LG refrigerator linear compressor failing to cool",
+      "LG Tromm washer leaking water or vibrating during spin cycle",
+      "LG dryer squeaking loudly or failing to dry clothes",
+      "LG dishwasher showing \"OE\" error indicating drainage failure"
+    ],
+    "repairsOffered": [
+      "LG Compressor Diagnosis & Replacement",
+      "LG Direct Drive Motor Servicing",
+      "LG Smart Diagnostic Error Code Clearing",
+      "LG Dishwasher Drain Pump Clearing"
+    ],
+    "localExpertName": "Sergey V. (LG Certified Tech)"
+  },
+  {
+    "slug": "whirlpool",
+    "name": "Whirlpool",
+    "title": "Whirlpool Appliance Repair NYC | Same Day Repair & Service",
+    "description": "Fast, professional Whirlpool appliance repair in NYC. Servicing Whirlpool refrigerators, washing machines, dryers, and ovens. Licensed local repair.",
+    "tagline": "Reliable, factory-grade repairs for Whirlpool home appliances.",
+    "longDescription": "Whirlpool is a staple of American households, celebrated for its reliable and durable design. Even the most dependable machines eventually need servicing. Our local NYC appliance repair crew possesses decades of combined experience working on Whirlpool Duet washers, Cabrio dryers, and French door refrigerators.",
+    "commonIssues": [
+      "Whirlpool refrigerator clicked repeatedly and stopped cooling",
+      "Whirlpool washer refusing to lock door or begin cycle",
+      "Whirlpool dryer not heating (blown thermal cut-off)",
+      "Whirlpool dishwasher not cleaning dishes properly"
+    ],
+    "repairsOffered": [
+      "Whirlpool Starter Relay & Compressor Repair",
+      "Whirlpool Door Latch Assembly Replacement",
+      "Whirlpool Heating Element & Fuse Swap",
+      "Whirlpool Spray Arm & Wash Pump Cleaning"
+    ],
+    "localExpertName": "Marcus L. (Whirlpool Lead Technician)"
+  },
+  {
+    "slug": "ge",
+    "name": "GE",
+    "title": "GE Appliance Repair NYC | Same Day General Electric Service",
+    "description": "Looking for GE appliance repair in NYC? We repair GE Profile, Cafe, and Monogram refrigerators, ovens, washers, and dryers. Emergency same-day service.",
+    "tagline": "Authoritative GE appliance repairs, from standard to luxury lines.",
+    "longDescription": "General Electric (GE) offers a massive range of products, including their high-end Profile, Cafe, and Monogram series. Our appliance repair technicians are certified to handle all GE tiers. We ensure that your luxury kitchen suites are serviced with extreme care, using only original manufacturer parts.",
+    "commonIssues": [
+      "GE Profile refrigerator clicking or failing to dispense ice",
+      "GE oven running hot or failing to ignite (gas burner igniter)",
+      "GE washer vibrating violently or stopping mid-cycle",
+      "GE dishwasher leaking from the lower corner door gasket"
+    ],
+    "repairsOffered": [
+      "GE Profile Cooling Rebuilds",
+      "GE Oven Igniter & Safety Valve Replacement",
+      "GE Suspension Rod & Spin Basket Repair",
+      "GE Dishwasher Gasket & Float Switch Alignment"
+    ],
+    "localExpertName": "Frank T. (GE Specialist)"
+  },
+  {
+    "slug": "maytag",
+    "name": "Maytag",
+    "title": "Maytag Appliance Repair NYC | Same Day Emergency Service",
+    "description": "Reliable same-day Maytag appliance repair in NYC. We fix Maytag washers, dryers, refrigerators, and dishwashers. Call for 24/7 emergency dispatch.",
+    "tagline": "Restoring the heavy-duty performance of your Maytag appliances.",
+    "longDescription": "Maytag is famous for its commercial-grade components and long-lasting durability. When your heavy-duty Maytag washer or dryer requires attention, you want to ensure it continues to operate at peak performance. We use robust replacement parts to preserve the commercial-grade integrity of your appliances.",
+    "commonIssues": [
+      "Maytag washer loud grinding noise during agitation (transmission wear)",
+      "Maytag dryer starting but shutting off after 5 minutes",
+      "Maytag refrigerator warm inside while freezer works fine",
+      "Maytag dishwasher failing to drain completely"
+    ],
+    "repairsOffered": [
+      "Maytag Wash Tub Transmission & Bearing Overhaul",
+      "Maytag Dryer Roller & Idler Pulley Replacement",
+      "Maytag Defrost Timer & Thermostat Calibration",
+      "Maytag Heavy Duty Drain Pump Swaps"
+    ],
+    "localExpertName": "Victor S. (Maytag Veteran)"
+  },
+  {
+    "slug": "frigidaire",
+    "name": "Frigidaire",
+    "title": "Frigidaire Appliance Repair NYC | Same Day Service & Repair",
+    "description": "Professional Frigidaire appliance repair NYC. Same-day repair for Frigidaire Gallery and Professional refrigerators, ranges, washers, and dryers.",
+    "tagline": "Affordable, professional repair for all Frigidaire models.",
+    "longDescription": "Frigidaire is renowned for offering excellent value and modern styles. When your Frigidaire refrigerator, range, or laundry center needs fixing, our NYC team is equipped to solve it cost-effectively. We have direct relationships with suppliers to source Frigidaire Gallery and Professional series parts instantly.",
+    "commonIssues": [
+      "Frigidaire refrigerator clicking noise (start relay failure)",
+      "Frigidaire range oven temperature running too low",
+      "Frigidaire stackable washer/dryer squeaking or failing to spin",
+      "Frigidaire Gallery dishwasher showing \"i20\" drainage warning"
+    ],
+    "repairsOffered": [
+      "Frigidaire Start Relay & Overload Protector Install",
+      "Frigidaire Bake Element & Broiler Swap",
+      "Frigidaire Stackable Belt & Support Roller Alignment",
+      "Frigidaire Drain Hose & Pressure Switch Cleaning"
+    ],
+    "localExpertName": "Dan K. (Frigidaire Expert)"
+  },
+  {
+    "slug": "sub-zero",
+    "name": "Sub-Zero",
+    "title": "Sub-Zero Refrigerator Repair NYC | Premium Same Day Service",
+    "description": "Luxury Sub-Zero refrigerator and freezer repair in New York City. Certified high-end technicians available 24/7. Same-day diagnostics. Call now!",
+    "tagline": "Elite, factory-caliber service for your luxury Sub-Zero refrigeration systems.",
+    "longDescription": "Sub-Zero appliances represent the gold standard in food preservation. Because they utilize dual-compressor refrigeration, active vacuum seals, and advanced temperature controls, they require specialized care. Our high-end NYC service division is fully equipped with factory-authorized parts to perform permanent, precision repairs on Sub-Zero built-in refrigerators, under-counter units, and wine coolers.",
+    "commonIssues": [
+      "Sub-Zero vacuum seal indicator alert flashing",
+      "Sub-Zero refrigerator ice maker clicking or not making ice",
+      "Dual-compressor unit failing to maintain freezer temperature",
+      "Condenser fan motor loud humming or clicking noises"
+    ],
+    "repairsOffered": [
+      "Sub-Zero Dual-Compressor Rebuild & Diagnostics",
+      "Sub-Zero Custom Gasket & Door Seal Replacement",
+      "Sub-Zero Ice Maker & Solenoid Valve Swaps",
+      "Sub-Zero Computer Control Board Programming"
+    ],
+    "localExpertName": "Christian M. (Sub-Zero Specialist)"
+  },
+  {
+    "slug": "viking",
+    "name": "Viking",
+    "title": "Viking Range & Oven Repair NYC | Same Day Premium Service",
+    "description": "Professional Viking range, oven, and cooktop repair in NYC. Certified technicians, authentic Viking parts, same-day repairs. Call 24/7.",
+    "tagline": "Heavy-duty Viking range restoration by certified local culinary appliance experts.",
+    "longDescription": "Viking ranges and cooktops bring commercial-grade performance to residential kitchens. Their high-output gas burners, heavy-duty igniters, and convective ovens are built to last but require certified care when issues arise. Our expert NYC technicians are experienced with Viking gas, dual-fuel, and electric ranges, replacing hot surface igniters, gas safety valves, and convective fan assemblies in a single visit.",
+    "commonIssues": [
+      "Viking gas oven clicking repeatedly but failing to light",
+      "Viking range top burner spark igniting continuously",
+      "Convective oven fan motor rattling or running hot",
+      "Oven temperature fluctuating during bake cycle"
+    ],
+    "repairsOffered": [
+      "Viking Hot Surface Igniter & Thermocouple Swap",
+      "Viking Spark Module & Ignition Electrode Repair",
+      "Viking Convection Fan Motor Replacement",
+      "Viking Thermostat & Selector Switch Calibration"
+    ],
+    "localExpertName": "Dimitri K. (Viking Specialist)"
+  },
+  {
+    "slug": "bosch",
+    "name": "Bosch",
+    "title": "Bosch Appliance Repair NYC | Certified Same Day Service",
+    "description": "Sleek European Bosch appliance repair in NYC. We fix Bosch dishwashers, washing machines, dryers, and cooktops. Call for 24/7 same-day diagnostics.",
+    "tagline": "Precision repairs for whisper-quiet German-engineered Bosch appliances.",
+    "longDescription": "Bosch is world-renowned for its quiet engineering and sleek German aesthetics, especially in their high-performance dishwashers and laundry centers. When your Bosch appliance displays an error code or leaks, you need a technician familiar with European compact designs. We carry authentic Bosch parts, including heating elements, drain pumps, and control modules, to ensure a swift, permanent fix.",
+    "commonIssues": [
+      "Bosch dishwasher showing \"E24\" or \"E15\" leakage error codes",
+      "Bosch dishwasher failing to heat water or dry dishes",
+      "Bosch front-load washer showing door latch error codes",
+      "Bosch dryer stopping mid-cycle or displaying heat fault"
+    ],
+    "repairsOffered": [
+      "Bosch Dishwasher AquaStop Valve & Pump Clearing",
+      "Bosch Heating Element & Flow-Through Heater Install",
+      "Bosch Washing Machine Door Lock Assembly Swap",
+      "Bosch Dryer Drum Support Roller Alignment"
+    ],
+    "localExpertName": "Hans G. (Bosch Certified Tech)"
+  },
+  {
+    "slug": "miele",
+    "name": "Miele",
+    "title": "Miele Appliance Repair NYC | Premium Same Day Diagnostics",
+    "description": "Expert Miele appliance repair NYC. Specializing in Miele dishwashers, washing machines, tumble dryers, and built-in coffee systems. Call for 24/7 service.",
+    "tagline": "High-end restoration for premium, ultra-durable Miele appliances.",
+    "longDescription": "Miele appliances are engineered for longevity and premium performance, requiring precise diagnostics and factory-grade parts when repairs are needed. Our technicians are specialized in Miele's unique configurations, including honeycomb drum laundry systems, water-softening dishwashers, and built-in convection ovens, ensuring your luxury appliances receive the care they deserve.",
+    "commonIssues": [
+      "Miele dishwasher displaying \"Waterproof\" or \"F11\" drainage errors",
+      "Miele washer showing \"Technical Fault\" or spin speed failures",
+      "Miele dryer not blowing warm air due to lint duct restriction",
+      "Miele convection oven failing to heat evenly"
+    ],
+    "repairsOffered": [
+      "Miele Waterproof System Leakage Detection & Repair",
+      "Miele Drain Pump & Non-Return Valve Cleaning",
+      "Miele Drum Belt & Carbon Brush Replacement",
+      "Miele Convection Bake Element Swap"
+    ],
+    "localExpertName": "Arthur S. (Miele Certified Tech)"
+  },
+  {
+    "slug": "kitchenaid",
+    "name": "KitchenAid",
+    "title": "KitchenAid Appliance Repair NYC | Same Day Service & Repair",
+    "description": "Looking for professional KitchenAid appliance repair in NYC? We fix KitchenAid dishwashers, refrigerators, and ovens. Same-day emergency service. Call 24/7.",
+    "tagline": "Restoring the kitchen performance of your premium KitchenAid appliances.",
+    "longDescription": "KitchenAid appliances combine robust culinary utility with sleek styling. When a KitchenAid refrigerator fails to cool or a dishwasher stops cleaning, our local NYC technicians are ready to step in. We are certified to work on KitchenAid built-in refrigerators, double wall ovens, and whisper-quiet dishwashers, keeping your kitchen running smoothly.",
+    "commonIssues": [
+      "KitchenAid refrigerator clicked repeatedly and stopped cooling",
+      "KitchenAid dishwasher leaking from lower wash arm assembly",
+      "KitchenAid double wall oven showing control panel error F2",
+      "KitchenAid gas stove burner failing to light"
+    ],
+    "repairsOffered": [
+      "KitchenAid Refrigerator Defrost System Repair",
+      "KitchenAid Dishwasher Spray Arm & Circulation Pump Swap",
+      "KitchenAid Wall Oven Control Board Programming",
+      "KitchenAid Gas Valve & Spark Igniter Overhaul"
+    ],
+    "localExpertName": "Brandon P. (KitchenAid Tech)"
+  },
+  {
+    "slug": "kenmore",
+    "name": "Kenmore",
+    "title": "Kenmore Appliance Repair NYC | Reliable Same Day Service",
+    "description": "Affordable, professional Kenmore appliance repair in NYC. We fix Kenmore refrigerators, washers, dryers, and ovens. 24/7 emergency service. Call now!",
+    "tagline": "Fast, budget-friendly repairs for Kenmore Elite and standard models.",
+    "longDescription": "Kenmore appliances have served American families for decades, offering excellent reliability. Since Kenmore products are manufactured by other major brands like LG, Whirlpool, and Frigidaire, repair technicians must possess cross-brand expertise. Our local NYC technicians know Kenmore configurations inside out and carry a full catalog of parts.",
+    "commonIssues": [
+      "Kenmore Elite refrigerator stopped cooling (linear compressor failure)",
+      "Kenmore washer drum not spinning during the high-speed cycle",
+      "Kenmore dryer making loud squealing or thumping noises",
+      "Kenmore oven baking unevenly or displaying F10 control fault"
+    ],
+    "repairsOffered": [
+      "Kenmore Compressor & Starter Relay Replacement",
+      "Kenmore Washer Drive Belt & Clutch Servicing",
+      "Kenmore Dryer Drum Roller & Belt Alignment",
+      "Kenmore Temperature Sensor & Control Board Calibration"
+    ],
+    "localExpertName": "Ray D. (Kenmore Lead Expert)"
+  },
+  {
+    "slug": "jennair",
+    "name": "JennAir",
+    "title": "JennAir Appliance Repair NYC | Premium Same Day Service",
+    "description": "Luxury JennAir appliance repair NYC. We service JennAir downdraft ranges, wall ovens, built-in refrigerators, and dishwashers. Same-day diagnostics.",
+    "tagline": "Elite repair service for your high-performance JennAir cooking appliances.",
+    "longDescription": "JennAir is famous for inventing downdraft ventilation and creating sleek, luxury culinary equipment. Repairing JennAir built-in wall ovens, cooktops, and high-performance refrigerators requires experienced technical specialists. Our NYC luxury division is trained on JennAir RISE and NOIR design lines, ensuring clean, factory-grade repairs.",
+    "commonIssues": [
+      "JennAir downdraft range exhaust fan failing to turn on",
+      "JennAir built-in refrigerator display panel freezing or locking",
+      "JennAir oven failing to heat up (broken convective element)",
+      "JennAir dishwasher water inlet valve leaking or clicking"
+    ],
+    "repairsOffered": [
+      "JennAir Downdraft Ventilation Blower Repair",
+      "JennAir Refrigerator Electronic Control Module Program",
+      "JennAir Convection Heating Element & Fan Swap",
+      "JennAir Dishwasher Water Valve & Float Switch Tuning"
+    ],
+    "localExpertName": "Leo N. (JennAir Specialist)"
+  }
+]

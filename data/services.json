@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "refrigerator-repair",
+    "name": "Refrigerator Repair",
+    "title": "Emergency Refrigerator Repair NYC | Same Day Refrigerator Service",
+    "description": "Need fast emergency refrigerator repair in NYC? Our local technicians provide same-day repair for cooling issues, leaks, and noise. Call now!",
+    "iconName": "Refrigerator",
+    "image": "/images/services/refrigerator-repair.jpg",
+    "color": "blue",
+    "tagline": "Keep your food fresh with NYC's fastest refrigerator repair services.",
+    "longDescription": "A broken refrigerator is a true emergency. Food spoilage can cost hundreds of dollars, and going without fresh food is a massive disruption. That's why we offer 24/7 emergency refrigerator repair services throughout New York City. Our expert technicians carry a wide inventory of OEM parts to fix most refrigeration problems on the first visit.",
+    "commonProblems": [
+      "Refrigerator is not cooling or keeping food cold",
+      "Water leaking on the floor from underneath the unit",
+      "Constant loud humming, clicking, or buzzing noises",
+      "Ice maker is clogged or not producing ice",
+      "Freezer section is frosting over excessively",
+      "Sheet of ice on the bottom of the freezer compartment"
+    ],
+    "benefits": [
+      "Same-day service guaranteed or it's free",
+      "Experienced with high-end luxury brands (Sub-Zero, Viking)",
+      "1-year warranty on all replacement cooling parts",
+      "No extra charge for emergency evening and weekend calls"
+    ],
+    "faqs": [
+      {
+        "question": "How fast can you respond to a refrigerator cooling failure?",
+        "answer": "We prioritize refrigerator cooling failures as high-priority emergencies because of the risk of food spoilage. We station technicians in each borough and can usually arrive at your property within 2 hours of your call."
+      },
+      {
+        "question": "What does it mean if my refrigerator is making a clicking sound?",
+        "answer": "A clicking sound at regular intervals is a classic symptom of a failing compressor start relay or an overloaded compressor motor. If you hear this, you should unplug the unit immediately and call us to prevent damage to the compressor itself."
+      },
+      {
+        "question": "Is it worth repairing a refrigerator that is 8 to 10 years old?",
+        "answer": "Yes, if the rest of the unit is in good condition. Most quality refrigerators last 12–15 years. If the repair involves standard wear parts like fan motors, sensors, or relays, a repair is highly cost-effective compared to buying new."
+      }
+    ]
+  },
+  {
+    "slug": "washer-repair",
+    "name": "Washer Repair",
+    "title": "Same Day Washing Machine Repair NYC | 24/7 Emergency Service",
+    "description": "Reliable same-day washing machine repair NYC. We fix leaks, drainage issues, spin cycle failures, and electrical faults. 24/7 local dispatch.",
+    "iconName": "Washer",
+    "image": "/images/services/washer-repair.jpg",
+    "color": "teal",
+    "tagline": "Fast, professional repair for all major washing machine brands in NYC.",
+    "longDescription": "A malfunctioning washing machine can turn your weekly routine into chaos. Whether your washer refuses to drain, vibrates violently, or won't spin at all, our local NYC technicians are ready to help. We diagnose and repair both front-load and top-load washers right in your home.",
+    "commonProblems": [
+      "Washer refuses to spin or agitate clothes",
+      "Water is not draining from the drum at the end of a cycle",
+      "Water leaking from the front door seal or bottom of the washer",
+      "Violent shaking, walking, or loud banging noises during spin cycle",
+      "Washer does not fill with water or overflows"
+    ],
+    "benefits": [
+      "Same-day service to restore your laundry routine quickly",
+      "Expertise in both top-load and front-load configurations",
+      "Fully equipped trucks with replacement pumps, belts, and seals",
+      "Upfront flat-rate pricing with no hidden diagnostic fees"
+    ],
+    "faqs": [
+      {
+        "question": "Why is my washing machine refusing to drain water?",
+        "answer": "This is usually caused by a clogged drain pump filter (often jammed with bobby pins, coins, or hairpins) or a failed drain pump motor. If your front-loader has an access door at the bottom, you can clean the filter manually, but if the pump motor has burned out, it requires a professional swap."
+      },
+      {
+        "question": "My washer makes a loud roaring sound like a jet engine during spin cycles. What is it?",
+        "answer": "A loud roaring or grinding noise during spin cycles is almost always a sign that the tub bearings are worn out. Over time, water leaks past the main seal into the bearings, washing away the grease. This is a major repair that requires disassembling the outer tub."
+      }
+    ]
+  },
+  {
+    "slug": "dryer-repair",
+    "name": "Dryer Repair",
+    "title": "Dryer Repair NYC | Same Day Gas & Electric Dryer Repair",
+    "description": "Expert gas & electric dryer repair in NYC. We fix heating issues, drum failures, and prevent fire hazards. Local same-day technicians available.",
+    "iconName": "Dryer",
+    "image": "/images/services/dryer-repair.jpg",
+    "color": "orange",
+    "tagline": "Safe and efficient gas & electric dryer repairs across all NYC boroughs.",
+    "longDescription": "A broken dryer is not just a laundry hassle—it can be a serious safety hazard. Clogged vents and overheating components are leading causes of residential fires. Our certified NYC technicians handle both gas and electric dryers, ensuring your appliance operates safely and efficiently.",
+    "commonProblems": [
+      "Dryer runs but produces absolutely no heat",
+      "Dryer takes multiple cycles to dry a single load of clothes",
+      "The drum does not turn or rotate, though the motor runs",
+      "Squealing, grinding, or loud rumbling noises during operation",
+      "Dryer shuts off prematurely before clothes are dry"
+    ],
+    "benefits": [
+      "Certified technicians for both gas and electric lines",
+      "Free dryer lint duct inspection included with every repair",
+      "All repairs comply with strict NYC safety and building codes",
+      "Immediate availability of high-quality heating elements and thermal fuses"
+    ],
+    "faqs": [
+      {
+        "question": "Why is my dryer spinning but not producing heat?",
+        "answer": "For electric dryers, a blown thermal fuse or a broken heating element coil is the most common cause. For gas dryers, it is usually a failed igniter or weak gas valve solenoid coils. We carry all of these standard safety components in our dispatch trucks."
+      },
+      {
+        "question": "My clothes are taking two or three cycles to dry. Is my dryer broken?",
+        "answer": "If the dryer heats up but clothes remain damp, it is almost always an airflow restriction, not a broken dryer. A heavy buildup of lint in your dryer vent line blocks damp air from exhausting. You should clean your vent pipe immediately to prevent a fire hazard."
+      }
+    ]
+  },
+  {
+    "slug": "dishwasher-repair",
+    "name": "Dishwasher Repair",
+    "title": "Emergency Dishwasher Repair NYC | Same Day Dishwasher Service",
+    "description": "Fast, same-day dishwasher repair in NYC. Fixing leaks, drainage issues, poor cleaning, and electronic failures. Licensed & insured.",
+    "iconName": "Dishwasher",
+    "image": "/images/services/dishwasher-repair.jpg",
+    "color": "indigo",
+    "tagline": "Get your dishes sparkling again with fast, expert dishwasher repair.",
+    "longDescription": "Tired of washing dishes by hand? When your dishwasher leaves dishes dirty, leaks water onto your kitchen cabinets, or won't start at all, our local NYC repair team is on standby. We service all major brands and models, ensuring efficient water use and spotless cleaning cycles.",
+    "commonProblems": [
+      "Dishwasher does not drain, leaving standing dirty water at the bottom",
+      "Dishes come out dirty, cloudy, or with food particles attached",
+      "Water leaks from under the door or the base of the machine",
+      "The dishwasher runs but will not fill with water",
+      "Controls are unresponsive or warning lights are flashing"
+    ],
+    "benefits": [
+      "Experienced in restoring wash performance and sanitizing cycles",
+      "Protection against kitchen flooring water damage",
+      "Expert diagnosis of control boards and sensory elements",
+      "EPA-compliant disposal of replaced electrical components"
+    ],
+    "faqs": [
+      {
+        "question": "Why is there standing water in my dishwasher after a cycle?",
+        "answer": "Usually, this is due to a blocked garbage disposal connection (common in new installs), a clogged drain filter, or a failed drain pump motor. We recommend clearing the cylinder filter at the bottom of the tub first."
+      },
+      {
+        "question": "My dishwasher runs but doesn't spray water or clean dishes. What's wrong?",
+        "answer": "If the dishwasher fills with water but stays silent or hums, the wash circulation pump motor is likely seized or failed. This motor is responsible for spraying water through the arms and requires a professional replacement."
+      }
+    ]
+  },
+  {
+    "slug": "oven-repair",
+    "name": "Oven & Range Repair",
+    "title": "Emergency Oven, Stove & Range Repair NYC | Same Day Service",
+    "description": "Gas & electric oven, stove, and range repair NYC. We fix heating issues, igniters, elements, and control boards. Call for same-day service!",
+    "iconName": "Oven",
+    "image": "/images/services/oven-repair.jpg",
+    "color": "red",
+    "tagline": "Reliable, safe stove and oven repair so you can get back to cooking.",
+    "longDescription": "Whether you have a gas stove that won't ignite or an electric oven that heats unevenly, cooking malfunctions can derail dinner plans. Gas leaks or electrical wiring faults are dangerous, so professional repair is essential. Our technicians are highly trained in safely servicing ranges, ovens, and cooktops.",
+    "commonProblems": [
+      "Oven will not heat up or takes hours to reach temperature",
+      "Gas burner clicks repeatedly but fails to ignite",
+      "Bake or broil elements do not glow red (electric ovens)",
+      "Oven door will not close tightly or latch properly",
+      "The temperature is highly inaccurate, burning or undercooking food"
+    ],
+    "benefits": [
+      "Strict adherence to gas safety and pressure requirements",
+      "Same-day service so you don't have to live on takeout",
+      "Expert calibration of oven thermostats",
+      "Stocked with universal gas igniters and heavy-duty elements"
+    ],
+    "faqs": [
+      {
+        "question": "Why does my gas oven glow red but fail to heat up?",
+        "answer": "Unlike cooktop burners that click to spark, a gas oven uses a glow bar igniter. If the igniter glows red but fails to ignite the gas, it is drawing too little current to open the gas safety valve. The igniter must be replaced."
+      },
+      {
+        "question": "Why is my gas stove clicking but not lighting?",
+        "answer": "This is usually caused by a dirty burner head block, a misaligned burner cap, moisture in the igniter after cleaning, or a faulty spark module. Ensure the area is dry and clean before calling for service."
+      }
+    ]
+  }
+]
