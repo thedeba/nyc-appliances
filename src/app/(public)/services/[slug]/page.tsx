@@ -4,7 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Wrench,
-  CheckCircle,
   PhoneCall,
   MapPin,
   Clock,
@@ -21,15 +20,12 @@ import {
 import servicesRaw from '@data/services.json';
 import boroughsRaw from '@data/boroughs.json';
 import brandsRaw from '@data/brands.json';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
 import LeadForm from '@/components/LeadForm';
 import FAQSection from '@/components/FAQSection';
 import LocalBusinessSchema from '@/components/LocalBusinessSchema';
-import { ServiceData, BoroughData, BrandData } from '@/types';
-
-const services = servicesRaw as ServiceData[];
-const boroughs = boroughsRaw as BoroughData[];
-const brands = brandsRaw as BrandData[];
+import { ServiceData, BoroughData, BrandData, BusinessSettings } from '@/types';
+import { getServices, getServiceBySlug, getBoroughs, getBrands, getBusiness } from '@/lib/db';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -54,15 +50,27 @@ const colorMap: Record<string, { bg: string; text: string; badge: string; border
 };
 
 export async function generateStaticParams() {
-  return services.map((svc) => ({
+  const services = await getServices();
+  const list = services.length > 0 ? services : (servicesRaw as ServiceData[]);
+  return list.map((svc) => ({
     slug: svc.slug,
   }));
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const svc = services.find((s) => s.slug === slug);
-  if (!svc) return {};
+  const svc = await getServiceBySlug(slug);
+  if (!svc) {
+    const fallbackSvc = (servicesRaw as ServiceData[]).find((s) => s.slug === slug);
+    if (!fallbackSvc) return {};
+    return {
+      title: fallbackSvc.title,
+      description: fallbackSvc.description,
+      alternates: {
+        canonical: `/services/${slug}`,
+      },
+    };
+  }
 
   return {
     title: svc.title,
@@ -75,11 +83,27 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function ServicePage({ params }: PageProps) {
   const { slug } = await params;
-  const svc = services.find((s) => s.slug === slug);
 
-  if (!svc) {
+  const [svcDb, boroughsDb, brandsDb, businessDb] = await Promise.all([
+    getServiceBySlug(slug),
+    getBoroughs(),
+    getBrands(),
+    getBusiness(),
+  ]);
+
+  let activeSvc = svcDb;
+  if (!activeSvc) {
+    activeSvc = (servicesRaw as ServiceData[]).find((s) => s.slug === slug) || null;
+  }
+
+  if (!activeSvc) {
     notFound();
   }
+
+  const svc = activeSvc;
+  const boroughs = boroughsDb.length > 0 ? boroughsDb : (boroughsRaw as BoroughData[]);
+  const brands = brandsDb.length > 0 ? brandsDb : (brandsRaw as BrandData[]);
+  const business = businessDb || (businessRaw as BusinessSettings);
 
   // Map FAQs to matching structure
   const formattedFAQs = svc.faqs.map(faq => ({

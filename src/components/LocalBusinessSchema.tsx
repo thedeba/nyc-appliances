@@ -1,5 +1,6 @@
 import React from 'react';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
+import { BusinessSettings } from '@/types';
 
 interface SchemaProps {
   url: string;
@@ -9,24 +10,26 @@ interface SchemaProps {
   boroughName?: string;
   brandName?: string;
   faqs?: { question: string; answer: string; }[];
+  business?: BusinessSettings;
 }
 
 export default function LocalBusinessSchema({
   url,
-  title,
   description,
   serviceName,
   boroughName,
   brandName,
   faqs,
+  business: businessProp,
 }: SchemaProps) {
+  const business = businessProp || (businessRaw as BusinessSettings);
   const businessName = business.name;
   const telephone = business.phone;
   const logo = 'https://emergencyappliancerepairnyc.com/logo.png'; // Mock URL for schema completeness
   const absoluteUrl = `https://emergencyappliancerepairnyc.com${url}`;
 
   // 1. Core LocalBusiness Schema
-  const localBusinessSchema: Record<string, any> = {
+  const localBusinessSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
     '@id': 'https://emergencyappliancerepairnyc.com/#localbusiness',

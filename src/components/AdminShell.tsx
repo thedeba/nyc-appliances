@@ -14,7 +14,6 @@ import {
   LogOut,
   Lock,
   Menu,
-  X,
   ChevronRight,
   Wrench,
 } from 'lucide-react';
@@ -46,7 +45,9 @@ export default function AdminShell({ children, title }: AdminShellProps) {
     if (!isAuthenticated()) {
       router.replace('/admin/login');
     } else {
-      setReady(true);
+      Promise.resolve().then(() => {
+        setReady(true);
+      });
     }
   }, [router]);
 
@@ -63,7 +64,61 @@ export default function AdminShell({ children, title }: AdminShellProps) {
     );
   }
 
-  const Sidebar = () => (
+  return (
+    <div className="min-h-screen bg-slate-950 flex">
+      {/* Desktop sidebar */}
+      <div className="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0">
+        <Sidebar pathname={pathname} setSidebarOpen={setSidebarOpen} handleLogout={handleLogout} />
+      </div>
+
+      {/* Mobile sidebar overlay */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setSidebarOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-64 z-10">
+            <Sidebar pathname={pathname} setSidebarOpen={setSidebarOpen} handleLogout={handleLogout} />
+          </div>
+        </div>
+      )}
+
+      {/* Main content */}
+      <div className="flex-1 lg:ml-60 flex flex-col min-h-screen">
+        {/* Top bar */}
+        <header className="bg-slate-900/80 border-b border-slate-800 px-4 sm:px-6 h-14 flex items-center gap-4 sticky top-0 z-30 backdrop-blur-sm">
+          <button
+            className="lg:hidden text-slate-400 hover:text-white"
+            onClick={() => setSidebarOpen(true)}
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+          {title && (
+            <h1 className="text-white font-bold text-base">{title}</h1>
+          )}
+          <button
+            className="ml-auto lg:hidden text-slate-500 hover:text-white"
+            onClick={handleLogout}
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
+        </header>
+
+        {/* Page content */}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+interface SidebarProps {
+  pathname: string;
+  setSidebarOpen: (open: boolean) => void;
+  handleLogout: () => void;
+}
+
+function Sidebar({ pathname, setSidebarOpen, handleLogout }: SidebarProps) {
+  return (
     <aside className="flex flex-col h-full bg-slate-900 border-r border-slate-800">
       {/* Logo */}
       <div className="flex items-center gap-3 px-5 py-5 border-b border-slate-800">
@@ -118,51 +173,5 @@ export default function AdminShell({ children, title }: AdminShellProps) {
         </button>
       </div>
     </aside>
-  );
-
-  return (
-    <div className="min-h-screen bg-slate-950 flex">
-      {/* Desktop sidebar */}
-      <div className="hidden lg:flex lg:w-60 lg:flex-col lg:fixed lg:inset-y-0">
-        <Sidebar />
-      </div>
-
-      {/* Mobile sidebar overlay */}
-      {sidebarOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/60" onClick={() => setSidebarOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-64 z-10">
-            <Sidebar />
-          </div>
-        </div>
-      )}
-
-      {/* Main content */}
-      <div className="flex-1 lg:ml-60 flex flex-col min-h-screen">
-        {/* Top bar */}
-        <header className="bg-slate-900/80 border-b border-slate-800 px-4 sm:px-6 h-14 flex items-center gap-4 sticky top-0 z-30 backdrop-blur-sm">
-          <button
-            className="lg:hidden text-slate-400 hover:text-white"
-            onClick={() => setSidebarOpen(true)}
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-          {title && (
-            <h1 className="text-white font-bold text-base">{title}</h1>
-          )}
-          <button
-            className="ml-auto lg:hidden text-slate-500 hover:text-white"
-            onClick={handleLogout}
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
-        </header>
-
-        {/* Page content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          {children}
-        </main>
-      </div>
-    </div>
   );
 }

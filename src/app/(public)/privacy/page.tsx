@@ -1,17 +1,23 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight, ShieldCheck, Lock, Eye } from 'lucide-react';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
+import { getBusiness } from '@/lib/db';
+import { BusinessSettings } from '@/types';
 
-export const metadata = {
-  title: `Privacy Policy | ${business.name}`,
-  description: `Privacy Policy and data protection guidelines for ${business.name}. Learn how we handle information, call tracking, and local technician dispatches.`,
-  alternates: {
-    canonical: '/privacy',
-  },
-};
+export async function generateMetadata() {
+  const business = (await getBusiness()) || (businessRaw as BusinessSettings);
+  return {
+    title: `Privacy Policy | ${business.name}`,
+    description: `Privacy Policy and data protection guidelines for ${business.name}. Learn how we handle information, call tracking, and local technician dispatches.`,
+    alternates: {
+      canonical: '/privacy',
+    },
+  };
+}
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const business = (await getBusiness()) || (businessRaw as BusinessSettings);
   return (
     <>
       {/* Breadcrumb banner */}
@@ -45,7 +51,7 @@ export default function PrivacyPage() {
             {/* Content body */}
             <div className="prose prose-slate max-w-none text-slate-600 space-y-6 leading-relaxed text-sm sm:text-base">
               <p>
-                At <strong>{business.name}</strong> (referred to as "we", "us", or "our"), we respect your privacy and are committed to protecting the personal data of customers seeking emergency appliance repairs in New York City.
+                At <strong>{business.name}</strong> (referred to as &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), we respect your privacy and are committed to protecting the personal data of customers seeking emergency appliance repairs in New York City.
               </p>
               <p>
                 This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website, call our dispatch line at <strong>{business.phone}</strong>, or utilize our independent technician matching services.
@@ -79,9 +85,9 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>To connect you with an independent, certified appliance technician available in your specific NYC borough.</li>
-                <li>To contact you with updates regarding the technician's arrival window or scheduling changes.</li>
+                <li>To contact you with updates regarding the technician&apos;s arrival window or scheduling changes.</li>
                 <li>To resolve billing inquiries, verify diagnostic fee waivers, and process service requests.</li>
-                <li>To monitor, secure, and improve our website's visual performance.</li>
+                <li>To monitor, secure, and improve our website&apos;s visual performance.</li>
               </ul>
 
               <h2 className="text-xl font-bold text-slate-900 pt-4">

@@ -20,13 +20,34 @@ import {
 import LeadForm from '@/components/LeadForm';
 import FAQSection from '@/components/FAQSection';
 import LocalBusinessSchema from '@/components/LocalBusinessSchema';
-import services from '@data/services.json';
-import boroughs from '@data/boroughs.json';
-import brands from '@data/brands.json';
-import generalFAQs from '@data/faqs.json';
-import business from '@data/business.json';
+import servicesRaw from '@data/services.json';
+import boroughsRaw from '@data/boroughs.json';
+import brandsRaw from '@data/brands.json';
+import generalFAQsRaw from '@data/faqs.json';
+import businessRaw from '@data/business.json';
+import { getServices, getBoroughs, getBrands, getFAQs, getBusiness } from '@/lib/db';
 
-export default function Home() {
+export default async function Home() {
+  const [
+    servicesDb,
+    boroughsDb,
+    brandsDb,
+    generalFAQsDb,
+    businessDb
+  ] = await Promise.all([
+    getServices(),
+    getBoroughs(),
+    getBrands(),
+    getFAQs(),
+    getBusiness(),
+  ]);
+
+  const services = servicesDb.length > 0 ? servicesDb : servicesRaw;
+  const boroughs = boroughsDb.length > 0 ? boroughsDb : boroughsRaw;
+  const brands = brandsDb.length > 0 ? brandsDb : brandsRaw;
+  const generalFAQs = generalFAQsDb.length > 0 ? generalFAQsDb : generalFAQsRaw;
+  const business = businessDb || businessRaw;
+
   // Map icons dynamically - white text for use over photo thumbnails
   const getIcon = (iconName: string) => {
     switch (iconName) {

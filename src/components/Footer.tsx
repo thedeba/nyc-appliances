@@ -1,12 +1,29 @@
 import React from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Wrench, Shield, CheckCircle } from 'lucide-react';
-import services from '@data/services.json';
-import boroughs from '@data/boroughs.json';
-import brands from '@data/brands.json';
-import business from '@data/business.json';
+import servicesRaw from '@data/services.json';
+import boroughsRaw from '@data/boroughs.json';
+import brandsRaw from '@data/brands.json';
+import businessRaw from '@data/business.json';
+import { ServiceData, BoroughData, BrandData, BusinessSettings } from '@/types';
 
-export default function Footer() {
+interface FooterProps {
+  services?: ServiceData[];
+  boroughs?: BoroughData[];
+  brands?: BrandData[];
+  business?: BusinessSettings;
+}
+
+export default function Footer({
+  services: servicesProp,
+  boroughs: boroughsProp,
+  brands: brandsProp,
+  business: businessProp,
+}: FooterProps = {}) {
+  const services = servicesProp || (servicesRaw as ServiceData[]);
+  const boroughs = boroughsProp || (boroughsRaw as BoroughData[]);
+  const brands = brandsProp || (brandsRaw as BrandData[]);
+  const business = businessProp || (businessRaw as BusinessSettings);
   return (
     <footer className="bg-slate-900 text-slate-300 border-t border-slate-800 pt-16 pb-24 md:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

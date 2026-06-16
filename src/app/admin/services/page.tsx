@@ -66,7 +66,11 @@ export default function AdminServicesPage() {
     finally { setLoading(false); }
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchData();
+    });
+  }, []);
 
   const openAdd = () => {
     setForm(emptyService);

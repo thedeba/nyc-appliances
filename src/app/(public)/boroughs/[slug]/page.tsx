@@ -4,10 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   MapPin,
-  Clock,
   PhoneCall,
-  ShieldCheck,
-  CheckCircle,
   ChevronRight,
   Wrench,
   Award
@@ -15,30 +12,39 @@ import {
 import boroughsRaw from '@data/boroughs.json';
 import servicesRaw from '@data/services.json';
 import brandsRaw from '@data/brands.json';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
 import LeadForm from '@/components/LeadForm';
 import FAQSection from '@/components/FAQSection';
 import LocalBusinessSchema from '@/components/LocalBusinessSchema';
-import { BoroughData, ServiceData, BrandData } from '@/types';
-
-const boroughs = boroughsRaw as BoroughData[];
-const services = servicesRaw as ServiceData[];
-const brands = brandsRaw as BrandData[];
+import { BoroughData, ServiceData, BrandData, BusinessSettings } from '@/types';
+import { getBoroughs, getBoroughBySlug, getServices, getBrands, getBusiness } from '@/lib/db';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return boroughs.map((boro) => ({
+  const boroughs = await getBoroughs();
+  const list = boroughs.length > 0 ? boroughs : (boroughsRaw as BoroughData[]);
+  return list.map((boro) => ({
     slug: boro.slug,
   }));
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const boro = boroughs.find((b) => b.slug === slug);
-  if (!boro) return {};
+  const boro = await getBoroughBySlug(slug);
+  if (!boro) {
+    const fallbackBoro = (boroughsRaw as BoroughData[]).find((b) => b.slug === slug);
+    if (!fallbackBoro) return {};
+    return {
+      title: fallbackBoro.title,
+      description: fallbackBoro.description,
+      alternates: {
+        canonical: `/boroughs/${slug}`,
+      },
+    };
+  }
 
   return {
     title: boro.title,
@@ -51,11 +57,27 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function BoroughPage({ params }: PageProps) {
   const { slug } = await params;
-  const boro = boroughs.find((b) => b.slug === slug);
 
-  if (!boro) {
+  const [boroDb, servicesDb, brandsDb, businessDb] = await Promise.all([
+    getBoroughBySlug(slug),
+    getServices(),
+    getBrands(),
+    getBusiness(),
+  ]);
+
+  let activeBoro = boroDb;
+  if (!activeBoro) {
+    activeBoro = (boroughsRaw as BoroughData[]).find((b) => b.slug === slug) || null;
+  }
+
+  if (!activeBoro) {
     notFound();
   }
+
+  const boro = activeBoro;
+  const services = servicesDb.length > 0 ? servicesDb : (servicesRaw as ServiceData[]);
+  const brands = brandsDb.length > 0 ? brandsDb : (brandsRaw as BrandData[]);
+  const business = businessDb || (businessRaw as BusinessSettings);
 
   // Create localized FAQs dynamically
   const boroughFAQs = [

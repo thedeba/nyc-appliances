@@ -1,15 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
-import { ChevronRight, Calendar, User, Clock, Wrench, MapPin } from 'lucide-react';
+import { ChevronRight, Calendar, Clock, Wrench, MapPin } from 'lucide-react';
 import blogPostsRaw from '@data/blog.json';
 import servicesRaw from '@data/services.json';
 import boroughsRaw from '@data/boroughs.json';
-import business from '@data/business.json';
-import { BlogPost, ServiceData, BoroughData } from '@/types';
-
-const blogPosts = blogPostsRaw as BlogPost[];
-const services = servicesRaw as ServiceData[];
-const boroughs = boroughsRaw as BoroughData[];
+import businessRaw from '@data/business.json';
+import { BlogPost, ServiceData, BoroughData, BusinessSettings } from '@/types';
+import { getBlogPosts, getServices, getBoroughs, getBusiness } from '@/lib/db';
 
 export const metadata = {
   title: 'Appliance Repair Blog & Troubleshooting Guides | NYC Dispatch',
@@ -19,7 +16,18 @@ export const metadata = {
   },
 };
 
-export default function BlogIndex() {
+export default async function BlogIndex() {
+  const [blogDb, servicesDb, boroughsDb, businessDb] = await Promise.all([
+    getBlogPosts(),
+    getServices(),
+    getBoroughs(),
+    getBusiness(),
+  ]);
+
+  const blogPosts = blogDb.length > 0 ? blogDb : (blogPostsRaw as BlogPost[]);
+  const services = servicesDb.length > 0 ? servicesDb : (servicesRaw as ServiceData[]);
+  const boroughs = boroughsDb.length > 0 ? boroughsDb : (boroughsRaw as BoroughData[]);
+  const business = businessDb || (businessRaw as BusinessSettings);
   return (
     <>
       {/* Breadcrumb banner */}

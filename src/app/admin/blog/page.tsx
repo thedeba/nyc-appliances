@@ -52,7 +52,11 @@ export default function AdminBlogPage() {
     } catch { /* auth redirect */ } finally { setLoading(false); }
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchData();
+    });
+  }, []);
 
   const handleSave = async () => {
     if (!form.slug || !form.title) return showToast('Slug and Title are required', 'error');

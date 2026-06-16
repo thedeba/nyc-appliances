@@ -2,15 +2,19 @@
 
 import React from 'react';
 import { Phone, Clock, CheckCircle2 } from 'lucide-react';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
+import { BusinessSettings } from '@/types';
 
 export default function LeadForm({
   selectedService = '',
   selectedBorough = '',
+  business: businessProp,
 }: {
   selectedService?: string;
   selectedBorough?: string;
+  business?: BusinessSettings;
 }) {
+  const business = businessProp || (businessRaw as BusinessSettings);
   const serviceName = selectedService
     ? selectedService.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
     : '';

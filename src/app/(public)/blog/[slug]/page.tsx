@@ -5,28 +5,37 @@ import { ChevronRight, Calendar, User, Clock, ArrowLeft, PhoneCall, ShieldCheck,
 import blogPostsRaw from '@data/blog.json';
 import servicesRaw from '@data/services.json';
 import boroughsRaw from '@data/boroughs.json';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
 import LeadForm from '@/components/LeadForm';
-import { BlogPost, ServiceData, BoroughData } from '@/types';
-
-const blogPosts = blogPostsRaw as BlogPost[];
-const services = servicesRaw as ServiceData[];
-const boroughs = boroughsRaw as BoroughData[];
+import { BlogPost, ServiceData, BoroughData, BusinessSettings } from '@/types';
+import { getBlogPosts, getBlogPostBySlug, getServices, getBoroughs, getBusiness } from '@/lib/db';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
+  const posts = await getBlogPosts();
+  const list = posts.length > 0 ? posts : (blogPostsRaw as BlogPost[]);
+  return list.map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-  if (!post) return {};
+  const post = await getBlogPostBySlug(slug);
+  if (!post) {
+    const fallbackPost = (blogPostsRaw as BlogPost[]).find((p) => p.slug === slug);
+    if (!fallbackPost) return {};
+    return {
+      title: `${fallbackPost.title} | Appliance Repair NYC Blog`,
+      description: fallbackPost.excerpt,
+      alternates: {
+        canonical: `/blog/${slug}`,
+      },
+    };
+  }
 
   return {
     title: `${post.title} | Appliance Repair NYC Blog`,
@@ -39,11 +48,27 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
 
-  if (!post) {
+  const [postDb, servicesDb, boroughsDb, businessDb] = await Promise.all([
+    getBlogPostBySlug(slug),
+    getServices(),
+    getBoroughs(),
+    getBusiness(),
+  ]);
+
+  let activePost = postDb;
+  if (!activePost) {
+    activePost = (blogPostsRaw as BlogPost[]).find((p) => p.slug === slug) || null;
+  }
+
+  if (!activePost) {
     notFound();
   }
+
+  const post = activePost;
+  const services = servicesDb.length > 0 ? servicesDb : (servicesRaw as ServiceData[]);
+  const boroughs = boroughsDb.length > 0 ? boroughsDb : (boroughsRaw as BoroughData[]);
+  const business = businessDb || (businessRaw as BusinessSettings);
 
   // Construct structured Article schema
   const articleSchema = {

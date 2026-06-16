@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Plus, Trash2, Save, X } from 'lucide-react';
+import { Plus, Save, X } from 'lucide-react';
 import AdminShell from '@/components/AdminShell';
 import { apiFetch } from '@/lib/adminAuth';
 
@@ -36,7 +36,11 @@ export default function AdminFAQsPage() {
     } catch { /* auth redirect */ } finally { setLoading(false); }
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchData();
+    });
+  }, []);
 
   const updateFAQ = (idx: number, field: 'question' | 'answer', val: string) => {
     setFaqs(prev => prev.map((f, i) => i === idx ? { ...f, [field]: val } : f));

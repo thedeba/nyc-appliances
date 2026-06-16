@@ -52,7 +52,11 @@ export default function AdminBrandsPage() {
     } catch { /* auth redirect */ } finally { setLoading(false); }
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    Promise.resolve().then(() => {
+      fetchData();
+    });
+  }, []);
 
   const handleSave = async () => {
     if (!form.slug || !form.name) return showToast('Slug and Name are required', 'error');

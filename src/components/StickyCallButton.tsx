@@ -1,10 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Phone, CheckCircle } from 'lucide-react';
-import business from '@data/business.json';
+import { Phone } from 'lucide-react';
+import businessRaw from '@data/business.json';
+import { BusinessSettings } from '@/types';
 
-export default function StickyCallButton() {
+interface StickyCallButtonProps {
+  business?: BusinessSettings;
+}
+
+export default function StickyCallButton({ business: businessProp }: StickyCallButtonProps = {}) {
+  const business = businessProp || (businessRaw as BusinessSettings);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {

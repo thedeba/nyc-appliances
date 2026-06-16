@@ -6,8 +6,6 @@ import {
   CheckCircle,
   PhoneCall,
   MapPin,
-  Clock,
-  ShieldCheck,
   ChevronRight,
   AlertTriangle,
   Award,
@@ -16,30 +14,39 @@ import {
 import brandsRaw from '@data/brands.json';
 import servicesRaw from '@data/services.json';
 import boroughsRaw from '@data/boroughs.json';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
 import LeadForm from '@/components/LeadForm';
 import FAQSection from '@/components/FAQSection';
 import LocalBusinessSchema from '@/components/LocalBusinessSchema';
-import { BrandData, ServiceData, BoroughData } from '@/types';
-
-const brands = brandsRaw as BrandData[];
-const services = servicesRaw as ServiceData[];
-const boroughs = boroughsRaw as BoroughData[];
+import { BrandData, ServiceData, BoroughData, BusinessSettings } from '@/types';
+import { getBrands, getBrandBySlug, getServices, getBoroughs, getBusiness } from '@/lib/db';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return brands.map((br) => ({
+  const brands = await getBrands();
+  const list = brands.length > 0 ? brands : (brandsRaw as BrandData[]);
+  return list.map((br) => ({
     slug: br.slug,
   }));
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const br = brands.find((b) => b.slug === slug);
-  if (!br) return {};
+  const br = await getBrandBySlug(slug);
+  if (!br) {
+    const fallbackBr = (brandsRaw as BrandData[]).find((b) => b.slug === slug);
+    if (!fallbackBr) return {};
+    return {
+      title: fallbackBr.title,
+      description: fallbackBr.description,
+      alternates: {
+        canonical: `/brands/${slug}`,
+      },
+    };
+  }
 
   return {
     title: br.title,
@@ -52,11 +59,27 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function BrandPage({ params }: PageProps) {
   const { slug } = await params;
-  const br = brands.find((b) => b.slug === slug);
 
-  if (!br) {
+  const [brDb, servicesDb, boroughsDb, businessDb] = await Promise.all([
+    getBrandBySlug(slug),
+    getServices(),
+    getBoroughs(),
+    getBusiness(),
+  ]);
+
+  let activeBr = brDb;
+  if (!activeBr) {
+    activeBr = (brandsRaw as BrandData[]).find((b) => b.slug === slug) || null;
+  }
+
+  if (!activeBr) {
     notFound();
   }
+
+  const br = activeBr;
+  const services = servicesDb.length > 0 ? servicesDb : (servicesRaw as ServiceData[]);
+  const boroughs = boroughsDb.length > 0 ? boroughsDb : (boroughsRaw as BoroughData[]);
+  const business = businessDb || (businessRaw as BusinessSettings);
 
   // Create localized brand FAQs dynamically
   const brandFAQs = [
@@ -116,7 +139,7 @@ export default async function BrandPage({ params }: PageProps) {
                   Same-Day {br.name} Appliance Repair NYC
                 </h1>
                 <p className="text-base sm:text-lg text-slate-600 font-medium italic">
-                  "{br.tagline}"
+                  &quot;{br.tagline}&quot;
                 </p>
               </div>
 

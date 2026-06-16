@@ -4,13 +4,21 @@ import boroughsRaw from '@data/boroughs.json';
 import brandsRaw from '@data/brands.json';
 import blogPostsRaw from '@data/blog.json';
 import { BlogPost, ServiceData, BoroughData, BrandData } from '@/types';
+import { getServices, getBoroughs, getBrands, getBlogPosts } from '@/lib/db';
 
-const services = servicesRaw as ServiceData[];
-const boroughs = boroughsRaw as BoroughData[];
-const brands = brandsRaw as BrandData[];
-const blogPosts = blogPostsRaw as BlogPost[];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [servicesDb, boroughsDb, brandsDb, blogDb] = await Promise.all([
+    getServices(),
+    getBoroughs(),
+    getBrands(),
+    getBlogPosts(),
+  ]);
 
-export default function sitemap(): MetadataRoute.Sitemap {
+  const services = servicesDb.length > 0 ? servicesDb : (servicesRaw as ServiceData[]);
+  const boroughs = boroughsDb.length > 0 ? boroughsDb : (boroughsRaw as BoroughData[]);
+  const brands = brandsDb.length > 0 ? brandsDb : (brandsRaw as BrandData[]);
+  const blogPosts = blogDb.length > 0 ? blogDb : (blogPostsRaw as BlogPost[]);
+
   const baseUrl = 'https://emergencyappliancerepairnyc.com';
 
   // 1. Static Routes

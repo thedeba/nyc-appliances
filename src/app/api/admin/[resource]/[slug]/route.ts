@@ -1,19 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { readFileSync, writeFileSync } from 'fs';
-import path from 'path';
-
-const resourceMap: Record<string, string> = {
-  services: 'services.json',
-  boroughs: 'boroughs.json',
-  brands: 'brands.json',
-  blog: 'blog.json',
-};
-
-function getFilePath(resource: string): string | null {
-  const fileName = resourceMap[resource];
-  if (!fileName) return null;
-  return path.join(process.cwd(), 'data', fileName);
-}
+import {
+  upsertService, deleteService,
+  upsertBorough, deleteBorough,
+  upsertBrand, deleteBrand,
+  upsertBlogPost, deleteBlogPost,
+  getServiceBySlug, getBoroughBySlug, getBrandBySlug, getBlogPostBySlug
+} from '@/lib/db';
 
 function verifyToken(req: NextRequest): boolean {
   const auth = req.headers.get('Authorization');
@@ -32,24 +24,32 @@ export async function PUT(req: NextRequest, { params }: Params) {
   }
 
   const { resource, slug } = await params;
-  const filePath = getFilePath(resource);
-  if (!filePath) {
-    return NextResponse.json({ error: 'Resource not found' }, { status: 404 });
-  }
 
   try {
     const updatedItem = await req.json();
-    const currentData: Array<Record<string, unknown>> = JSON.parse(readFileSync(filePath, 'utf-8'));
 
-    const index = currentData.findIndex((item) => item.slug === slug);
-    if (index === -1) {
+    // Verify item exists in DB first
+    let exists = false;
+    if (resource === 'services') exists = !!(await getServiceBySlug(slug));
+    else if (resource === 'boroughs') exists = !!(await getBoroughBySlug(slug));
+    else if (resource === 'brands') exists = !!(await getBrandBySlug(slug));
+    else if (resource === 'blog') exists = !!(await getBlogPostBySlug(slug));
+
+    if (!exists) {
       return NextResponse.json({ error: 'Item not found' }, { status: 404 });
     }
 
-    currentData[index] = updatedItem;
-    writeFileSync(filePath, JSON.stringify(currentData, null, 2), 'utf-8');
+    if (resource === 'services') await upsertService(updatedItem);
+    else if (resource === 'boroughs') await upsertBorough(updatedItem);
+    else if (resource === 'brands') await upsertBrand(updatedItem);
+    else if (resource === 'blog') await upsertBlogPost(updatedItem);
+    else {
+      return NextResponse.json({ error: 'Resource not found' }, { status: 404 });
+    }
+
     return NextResponse.json({ success: true });
-  } catch {
+  } catch (error) {
+    console.error(`Failed to update item for resource ${resource} and slug ${slug}:`, error);
     return NextResponse.json({ error: 'Failed to update item' }, { status: 500 });
   }
 }
@@ -61,22 +61,30 @@ export async function DELETE(req: NextRequest, { params }: Params) {
   }
 
   const { resource, slug } = await params;
-  const filePath = getFilePath(resource);
-  if (!filePath) {
-    return NextResponse.json({ error: 'Resource not found' }, { status: 404 });
-  }
 
   try {
-    const currentData: Array<Record<string, unknown>> = JSON.parse(readFileSync(filePath, 'utf-8'));
-    const filtered = currentData.filter((item) => item.slug !== slug);
+    // Verify item exists
+    let exists = false;
+    if (resource === 'services') exists = !!(await getServiceBySlug(slug));
+    else if (resource === 'boroughs') exists = !!(await getBoroughBySlug(slug));
+    else if (resource === 'brands') exists = !!(await getBrandBySlug(slug));
+    else if (resource === 'blog') exists = !!(await getBlogPostBySlug(slug));
 
-    if (filtered.length === currentData.length) {
+    if (!exists) {
       return NextResponse.json({ error: 'Item not found' }, { status: 404 });
     }
 
-    writeFileSync(filePath, JSON.stringify(filtered, null, 2), 'utf-8');
+    if (resource === 'services') await deleteService(slug);
+    else if (resource === 'boroughs') await deleteBorough(slug);
+    else if (resource === 'brands') await deleteBrand(slug);
+    else if (resource === 'blog') await deleteBlogPost(slug);
+    else {
+      return NextResponse.json({ error: 'Resource not found' }, { status: 404 });
+    }
+
     return NextResponse.json({ success: true });
-  } catch {
+  } catch (error) {
+    console.error(`Failed to delete item for resource ${resource} and slug ${slug}:`, error);
     return NextResponse.json({ error: 'Failed to delete item' }, { status: 500 });
   }
 }

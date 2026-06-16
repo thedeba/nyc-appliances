@@ -1,17 +1,23 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight, ShieldCheck, Scale, FileText } from 'lucide-react';
-import business from '@data/business.json';
+import businessRaw from '@data/business.json';
+import { getBusiness } from '@/lib/db';
+import { BusinessSettings } from '@/types';
 
-export const metadata = {
-  title: `Terms of Service | ${business.name}`,
-  description: `Terms of Service and matching network guidelines for ${business.name}. Review local dispatch terms, service fees, and diagnostic waivers.`,
-  alternates: {
-    canonical: '/terms',
-  },
-};
+export async function generateMetadata() {
+  const business = (await getBusiness()) || (businessRaw as BusinessSettings);
+  return {
+    title: `Terms of Service | ${business.name}`,
+    description: `Terms of Service and matching network guidelines for ${business.name}. Review local dispatch terms, service fees, and diagnostic waivers.`,
+    alternates: {
+      canonical: '/terms',
+    },
+  };
+}
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const business = (await getBusiness()) || (businessRaw as BusinessSettings);
   return (
     <>
       {/* Breadcrumb banner */}

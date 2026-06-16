@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { readFileSync, writeFileSync } from 'fs';
-import path from 'path';
+import { getAdminCredentials, updateAdminPassword } from '@/lib/db';
 
 function verifyToken(req: NextRequest): boolean {
   const auth = req.headers.get('Authorization');
@@ -15,17 +14,19 @@ export async function PUT(req: NextRequest) {
 
   try {
     const { currentPassword, newPassword } = await req.json();
-    const filePath = path.join(process.cwd(), 'data', 'admin.json');
-    const adminData = JSON.parse(readFileSync(filePath, 'utf-8'));
+    const adminData = await getAdminCredentials();
+    if (!adminData) {
+      return NextResponse.json({ error: 'Admin not initialized' }, { status: 500 });
+    }
 
     if (currentPassword !== adminData.password) {
       return NextResponse.json({ error: 'Current password is incorrect' }, { status: 401 });
     }
 
-    adminData.password = newPassword;
-    writeFileSync(filePath, JSON.stringify(adminData, null, 2), 'utf-8');
+    await updateAdminPassword(newPassword);
     return NextResponse.json({ success: true });
-  } catch {
+  } catch (error) {
+    console.error('Password update error:', error);
     return NextResponse.json({ error: 'Failed to update password' }, { status: 500 });
   }
 }

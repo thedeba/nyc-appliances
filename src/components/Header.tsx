@@ -3,12 +3,30 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, Phone, Wrench, ChevronDown, MapPin, Award } from 'lucide-react';
-import business from '@data/business.json';
-import services from '@data/services.json';
-import boroughs from '@data/boroughs.json';
-import brands from '@data/brands.json';
+import businessRaw from '@data/business.json';
+import servicesRaw from '@data/services.json';
+import boroughsRaw from '@data/boroughs.json';
+import brandsRaw from '@data/brands.json';
+import { ServiceData, BoroughData, BrandData, BusinessSettings } from '@/types';
 
-export default function Header() {
+interface HeaderProps {
+  services?: ServiceData[];
+  boroughs?: BoroughData[];
+  brands?: BrandData[];
+  business?: BusinessSettings;
+}
+
+export default function Header({
+  services: servicesProp,
+  boroughs: boroughsProp,
+  brands: brandsProp,
+  business: businessProp,
+}: HeaderProps = {}) {
+  const services = servicesProp || (servicesRaw as ServiceData[]);
+  const boroughs = boroughsProp || (boroughsRaw as BoroughData[]);
+  const brands = brandsProp || (brandsRaw as BrandData[]);
+  const business = businessProp || (businessRaw as BusinessSettings);
+
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
